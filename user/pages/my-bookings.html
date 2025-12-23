@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1>My Bookings</h1>
+            <p>View and manage your appointments</p>
+        </div>
+    </header>
+    
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-content">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="my-bookings.html">My Bookings</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <div class="card">
+            <h2 class="card-title">Search Your Bookings</h2>
+            <form id="searchForm">
+                <div class="form-group">
+                    <label for="searchEmail">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="searchEmail" 
+                        placeholder="Enter your email address"
+                    >
+                </div>
+                
+                <div style="text-align: center; margin: 16px 0; color: var(--text-secondary);">
+                    OR
+                </div>
+                
+                <div class="form-group">
+                    <label for="searchBookingId">Booking ID</label>
+                    <input 
+                        type="text" 
+                        id="searchBookingId" 
+                        placeholder="Enter your booking ID"
+                    >
+                </div>
+                
+                <button type="submit" class="btn-primary">Search Bookings</button>
+            </form>
+        </div>
+        
+        <div id="bookingsResults">
+            <!-- Booking results will be displayed here -->
+        </div>
+    </div>
+    
+    <script src="../js/my-bookings.js"></script>
+</body>
+</html>

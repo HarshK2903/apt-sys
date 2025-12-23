@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmed</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1>Booking Confirmed!</h1>
+            <p>Your appointment has been successfully booked</p>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <div class="confirmation-container">
+            <div class="success-icon">✅</div>
+            
+            <div class="card">
+                <h2 class="card-title">Booking Details</h2>
+                
+                <div class="confirmation-details">
+                    <div class="detail-row">
+                        <span class="label">Booking ID:</span>
+                        <span class="value" id="bookingId">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Unique Key:</span>
+                        <span class="value unique-key" id="uniqueKey">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Service:</span>
+                        <span class="value" id="serviceName">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Date:</span>
+                        <span class="value" id="bookingDate">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Time:</span>
+                        <span class="value" id="bookingTime">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Customer Name:</span>
+                        <span class="value" id="customerName">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Email:</span>
+                        <span class="value" id="customerEmail">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Amount Paid:</span>
+                        <span class="value" id="amount">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Payment Status:</span>
+                        <span class="value" id="paymentStatus">-</span>
+                    </div>
+                </div>
+                
+                <div style="background-color: #fef3c7; padding: 16px; border-radius: 8px; margin-top: 20px;">
+                    <p style="color: #92400e; font-size: 14px;">
+                        <strong>Important:</strong> Please save your Unique Key. You will need it for any future reference or modifications to your booking.
+                    </p>
+                </div>
+                
+                <div class="confirmation-actions">
+                    <button class="btn-outline" onclick="printConfirmation()">Print</button>
+                    <button class="btn-secondary" onclick="viewMyBookings()">View My Bookings</button>
+                    <button class="btn-primary" onclick="bookAnother()">Book Another</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="../js/confirmation.js"></script>
+</body>
+</html>

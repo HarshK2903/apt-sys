@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - Admin Panel</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div class="layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Admin Panel</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html"><span class="icon">📊</span> Dashboard</a></li>
+                <li><a href="services.html"><span class="icon">🎯</span> Services</a></li>
+                <li><a href="bookings.html"><span class="icon">📅</span> Bookings</a></li>
+                <li><a href="reports.html" class="active"><span class="icon">📈</span> Reports</a></li>
+            </ul>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <h1>Reports & Insights</h1>
+                <div class="user-info">
+                    <span class="user-name" id="adminName">Admin</span>
+                    <button class="btn-logout" onclick="logout()">Logout</button>
+                </div>
+            </header>
+            
+            <!-- Content -->
+            <div class="content">
+                <!-- Overall Statistics -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Bookings</div>
+                        <div class="stat-value" id="totalBookings">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Completed</div>
+                        <div class="stat-value" id="completedBookings">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Cancelled</div>
+                        <div class="stat-value" id="cancelledBookings">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Total Revenue</div>
+                        <div class="stat-value" id="totalRevenue">₹0</div>
+                    </div>
+                </div>
+                
+                <!-- Service-wise Breakdown -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Service-wise Performance</h2>
+                        <button class="btn-primary" onclick="exportReport()">Export Report</button>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Service Name</th>
+                                    <th>Total Bookings</th>
+                                    <th>Completed</th>
+                                    <th>Revenue</th>
+                                </tr>
+                            </thead>
+                            <tbody id="serviceBreakdownBody">
+                                <tr>
+                                    <td colspan="4" class="no-data">Loading data...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Peak Booking Hours -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Peak Booking Hours</h2>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Time Slot</th>
+                                    <th>Number of Bookings</th>
+                                </tr>
+                            </thead>
+                            <tbody id="peakHoursBody">
+                                <tr>
+                                    <td colspan="2" class="no-data">Loading data...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Provider Utilization -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Provider Utilization</h2>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Provider Name</th>
+                                    <th>Total Bookings</th>
+                                    <th>Slots Used</th>
+                                    <th>Utilization Rate</th>
+                                </tr>
+                            </thead>
+                            <tbody id="providerUtilizationBody">
+                                <tr>
+                                    <td colspan="4" class="no-data">Loading data...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Load config.js FIRST -->
+    <script src="../js/config.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/reports.js"></script>
+</body>
+</html>

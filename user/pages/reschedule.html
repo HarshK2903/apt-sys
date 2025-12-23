@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reschedule Appointment</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1>Reschedule Your Appointment</h1>
+            <p>Select a new date and time for your booking</p>
+        </div>
+    </header>
+    
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-content">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="my-bookings.html">My Bookings</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <div class="card">
+            <h2 class="card-title">Current Booking Details</h2>
+            <div class="confirmation-details">
+                <div class="detail-row">
+                    <span class="label">Booking ID:</span>
+                    <span class="value" id="bookingId">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">Service:</span>
+                    <span class="value" id="serviceName">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">Current Date:</span>
+                    <span class="value" id="currentDate">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">Current Time:</span>
+                    <span class="value" id="currentTime">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">Customer:</span>
+                    <span class="value" id="customerName">-</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2 class="card-title">Select New Date</h2>
+            <div class="form-group">
+                <label for="newDate">Choose New Date</label>
+                <input type="date" id="newDate" required>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2 class="card-title">Select New Time Slot</h2>
+            <div class="time-slots-container" id="timeSlotsContainer">
+                <p class="no-slots">Please select a date first</p>
+            </div>
+        </div>
+        
+        <div class="card" id="confirmSection" style="display: none;">
+            <h2 class="card-title">Confirm Rescheduling</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 20px;">
+                You are about to reschedule your appointment. Please confirm the new date and time.
+            </p>
+            <div class="confirmation-details" style="margin-bottom: 20px;">
+                <div class="detail-row">
+                    <span class="label">New Date:</span>
+                    <span class="value" id="confirmNewDate">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">New Time:</span>
+                    <span class="value" id="confirmNewTime">-</span>
+                </div>
+            </div>
+            <div style="display: flex; gap: 12px;">
+                <button class="btn-secondary" onclick="window.location.href='my-bookings.html'" style="flex: 1;">Cancel</button>
+                <button class="btn-primary" onclick="confirmReschedule()" id="confirmBtn" style="flex: 2;">Confirm Rescheduling</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="../js/reschedule.js"></script>
+</body>
+</html>
